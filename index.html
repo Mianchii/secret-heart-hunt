@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secret Heart Hunt</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg,#ff9a9e,#fad0c4);
+    text-align:center;
+    height:100vh;
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#ff4d6d;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(4,80px);
+    gap:15px;
+    justify-content:center;
+    margin-top:20px;
+}
+
+.box{
+    width:80px;
+    height:80px;
+    font-size:30px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    border-radius:10px;
+    background:#ffe5ec;
+    transition:0.3s;
+}
+
+.box:hover{
+    transform:scale(1.1);
+}
+
+.message{
+    display:none;
+    margin-top:20px;
+    font-size:20px;
+    color:#ff4d6d;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    background:#ff4d6d;
+    color:white;
+    border-radius:20px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Find the Hidden Hearts ❤️</h1>
+<p>Click the boxes to find 3 hearts!</p>
+
+<div class="grid" id="grid"></div>
+
+<p>Hearts Found: <span id="score">0</span>/3</p>
+
+<div class="message" id="finalMessage">
+    💌 You found them all!  
+    <br><br>
+    <button onclick="openLetterTab()">Open Secret Letter</button>
+</div>
+
+</div>
+
+<script>
+const grid = document.getElementById("grid");
+const scoreDisplay = document.getElementById("score");
+const finalMessage = document.getElementById("finalMessage");
+
+let hearts = new Set();
+let score = 0;
+
+// generate random heart locations
+while(hearts.size < 3){
+    hearts.add(Math.floor(Math.random()*12));
+}
+
+// create boxes
+for(let i=0;i<12;i++){
+    let box = document.createElement("div");
+    box.className="box";
+    box.innerHTML="🎁";
+
+    box.onclick = function(){
+        if(box.clicked) return;
+        box.clicked=true;
+
+        if(hearts.has(i)){
+            box.innerHTML="❤️";
+            score++;
+            scoreDisplay.innerText=score;
+        }else{
+            box.innerHTML="❌";
+        }
+
+        if(score===3){
+            finalMessage.style.display="block";
+        }
+    };
+
+    grid.appendChild(box);
+}
+
+// Your custom letter
+const myLetter = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Secret Letter</title>
+<style>
+body{ 
+    font-family: Arial, sans-serif; 
+    text-align:center; 
+    background: linear-gradient(120deg,#ff9a9e,#fad0c4); 
+    padding:50px;
+}
+h1{ color:#ff4d6d; }
+p{ font-size:20px; color:#333; white-space:pre-line; }
+</style>
+</head>
+<body>
+<h1>💌 A Letter for You 🌼</h1>
+<p>
+Dear Love, 💖
+
+I hope this message brightens your day!
+You’ve found all the hearts, which means you have a special place in my thoughts.
+Thank you for being understanding, patient, and always there for me. You are truly one of a kind. 
+I never expected to find someone as amazing as you, and I feel so lucky to have you in my life.
+I hope we choose to be together always and forever. Even if we have our fights and misunderstandings, I want you to know that I will always be here for you, supporting you and loving you through it all. 
+I hope this letter brings a smile to your face and reminds you how much you mean to me. You are my sunshine on cloudy days, and I cherish every moment we share together.
+
+
+Keep smiling and remember, love is everywhere! ❤️
+
+Yours truly,
+<h1>Your Love 🤍</h1>
+</p>
+</p>
+</body>
+</html>
+`;
+
+// open new tab with letter
+function openLetterTab(){
+    const newTab = window.open();
+    newTab.document.write(myLetter);
+    newTab.document.close();
+}
+</script>
+
+</body>
+</html>
+
+
+
